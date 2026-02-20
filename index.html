@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Graphical Perception Study Report Shambhawi Sharma</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            line-height: 1.65;
+            margin: 60px auto;
+            max-width: 850px;
+            background-color: #f5f5ff;
+            color: #111;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #222;
+        }
+        h1 {
+            font-size: 26px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            font-size: 20px;
+            margin-top: 40px;
+            margin-bottom: 15px;
+        }
+        p {
+            font-size: 16px;
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+        section {
+            margin-top: 40px;
+        }
+        figure {
+        text-align: center;
+        margin: 2.5em auto;
+        max-width: 720px;   /* match typical paper column width */
+        }
+        .figure-img {
+        max-width: 100%;    /* never exceed figure width */
+        height: auto;       /* preserve aspect ratio */
+        width: 100%;        /* scale down automatically */
+        border: 1px solid #ccc;
+        padding: 6px;
+        background-color: #fafafa;
+        }
+
+        figcaption {
+        font-size: 0.9em;
+        color: #444;
+        margin-top: 0.8em;
+        line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Link to the Experiment: </h2>
+<h1><a href="https://mochiiten9158.github.io/Project-1/"> Experiment Link </a></h1>
+
+<h1>Evaluating Graphical Perception Across Multiple Visualization Encodings</h1>
+
+<section>
+<h1>Introduction</h1>
+
+<p>
+The effective communication of quantitative information through visual representations depends not only on the data being shown, 
+but also on how accurately people are able to perceive and interpret the visual encodings used to represent that data. A central 
+question in information visualization research is determining which visual channels—such as position, length, angle, area, or 
+color—support the most accurate human judgments. Understanding the perceptual strengths and limitations of these encodings is 
+important both for developing theories of visual cognition and for designing effective data visualizations used in scientific 
+analysis, journalism, and decision-making contexts.
+</p>
+
+<p>
+One of the most influential contributions to this problem was made by Cleveland and McGill (1984), who proposed a hierarchy of 
+graphical encodings based on empirical studies of perceptual accuracy. Their work demonstrated that some encodings, particularly 
+those based on position and length, consistently support more accurate quantitative judgments than others, such as area or angle. 
+While this framework has shaped visualization research for decades, much of the empirical literature has remained focused on a 
+relatively small set of canonical encodings. As a result, many visual channels that are widely used in modern visualization 
+systems have not been systematically evaluated using comparable experimental methods.
+</p>
+
+<p>
+At the same time, advances in interactive and web-based visualization tools have greatly expanded the range of encodings 
+available to designers. Contemporary visualizations frequently rely on color gradients, variations in saturation or luminance, 
+and complex glyph shapes to represent quantitative information. Despite their widespread use, the perceptual accuracy of these 
+encodings is not well understood, and existing theoretical models do not fully account for how people interpret them when making 
+quantitative judgments.
+</p>
+
+<p>
+To address these limitations, we conducted a controlled graphical perception experiment comparing estimation accuracy across 
+eight different visualization types. These include three canonical encodings drawn from the Cleveland and McGill paradigm—aligned 
+bar length, stacked bar segments, and pie chart angles—as well as five additional encodings commonly used in modern 
+visualizations: circle area, star-shaped glyph area, line slope, color luminance, and color saturation. Following the methodology 
+of Cleveland and McGill (1984), and its later replication by Heer and Bostock (2010), participants were asked to estimate the 
+ratio of a smaller visual quantity to a larger one across a range of known ground-truth proportions.
+</p>
+
+<p>
+Judgment accuracy was measured using the log absolute error metric, which captures proportional error on a ratio scale and treats 
+overestimation and underestimation symmetrically. This measure allows for meaningful comparisons across different magnitudes and 
+encoding types. The primary goals of this study are twofold. First, we examine whether our results replicate the established 
+perceptual hierarchy for canonical encodings. Second, we investigate where newer and less-studied encodings fall within this 
+hierarchy and consider what perceptual or cognitive factors may explain their relative performance.
+</p>
+</section>
+
+<section>
+<h1>Background</h1>
+
+<p>
+Cleveland and McGill`s (1984) foundational work on graphical perception established a systematic framework for understanding how 
+accurately people can extract quantitative information from different types of visual encodings. In their paper, Graphical 
+Perception: Theory, Experimentation, and Application to the Development of Graphical Methods, they proposed an ordered hierarchy 
+of elementary perceptual tasks, ranked by judgment accuracy. At the top of this hierarchy were encodings based on position along 
+a common scale, followed by position on nonaligned scales and length. Less accurate encodings included direction or slope, angle, 
+area, volume, curvature, and finally shading or color saturation. Using a log absolute error metric to compare perceived and true 
+ratios, Cleveland and McGill demonstrated that aligned bar charts produced substantially lower error than pie charts, which in 
+turn were more accurate than area-based displays. Their results provided early empirical guidance for visualization designers by 
+linking encoding choice directly to perceptual accuracy.
+</p>
+
+<p>
+More than two decades later, Heer and Bostock (2010) conducted a large-scale replication of this work using crowdsourced 
+participants recruited through Amazon Mechanical Turk. In their study, Crowdsourcing Graphical Perception: Using Mechanical 
+Turk to Assess Visualization Design, they reproduced key elements of Cleveland and McGill`s experimental design while greatly 
+increasing the number and diversity of participants. Their findings largely confirmed the original perceptual hierarchy, showing 
+that position-based encodings consistently outperform angle- and area-based encodings even in an online setting. Importantly, they 
+demonstrated that crowdsourcing can be a reliable method for collecting perceptual data, enabling faster and more scalable 
+evaluation of visualization designs. Their results also reinforced the conclusion that pie charts are reliably less accurate than 
+bar charts for quantitative comparison tasks.
+</p>
+
+<p>
+Beyond these canonical encodings, later research has explored the perceptual properties of color and shape as visual channels. 
+Ware (2012) summarizes evidence from vision science showing that luminance and saturation are pre-attentive features that support 
+rapid visual discrimination, but are poorly suited for precise quantitative judgment due to non-linear perception and strong 
+context effects. Saturation perception, in particular, varies substantially depending on surrounding colors and absolute 
+intensity, making it an unreliable channel for fine-grained estimation. Luminance is similarly affected by adaptation and contrast 
+effects. Research on shape-based encodings has also revealed systematic perceptual biases. For example, Flannery (1971) 
+demonstrated that people consistently underestimate circle areas when making proportional judgments, a finding that has been 
+replicated and extended in later work. In this study, we include both circular and star-shaped glyphs to examine whether such 
+area-related biases generalize across different shape geometries.
+</p>
+</section>
+
+<section>
+  <h1>Methods</h1>
+
+  <h2>Participants</h2>
+  <p>
+    Nine participants completed the experiment. All participants were
+    convenience-sampled and took part voluntarily using a self-hosted web-based
+    interface. No monetary or other compensation was provided. Participants were
+    not screened for color vision deficiencies, which represents a limitation
+    for visualization conditions relying on color luminance and saturation.
+  </p>
+
+  <h2>Stimuli and Design</h2>
+  <p>
+    The experiment evaluated eight visualization types representing a range of
+    graphical encodings. These included three canonical encodings drawn from the
+    Cleveland and McGill paradigm—aligned bar length, stacked bar segments, and
+    pie chart angles—as well as five additional encodings commonly used in modern
+    visualization systems. The full set of encodings consisted of aligned bars,
+    stacked bars, pie angles, circle area, line slope, color luminance, color
+    saturation, and star-shaped glyph area.
+  </p>
+
+  <p>
+    In the aligned bar condition, participants compared the lengths of two bars
+    sharing a common baseline and estimated the shorter bar as a percentage of
+    the taller bar. The stacked bar condition presented two highlighted segments
+    embedded within stacked bars without a shared baseline. In the pie angle
+    condition, participants compared the angular extent of two wedges within a
+    pie chart. The circle area and star area conditions required participants to
+    estimate the relative area of two highlighted shapes presented among
+    distractor elements. In the line slope condition, participants compared two
+    lines with different slopes and judged their relative rise-over-run ratios.
+    The color luminance condition presented two highlighted squares in a 5×5 grid
+    of grayscale patches, while the color saturation condition used an identical
+    layout with varying saturation levels of an orange hue.
+  </p>
+
+  <p>
+    For each visualization type, a reference stimulus was held constant while the
+    target stimulus varied according to one of nine ratio values: 14, 23, 30, 35,
+    43, 57, 64, 71, or 86 percent of the reference. Each participant completed ten
+    trials per visualization type, corresponding to one trial per ratio with one
+    ratio randomly omitted. This resulted in 80 trials per participant and a
+    total of 720 trials across the experiment.
+  </p>
+
+  <h2>Procedure</h2>
+  <p>
+    The experiment was implemented as a self-paced web application built using
+    D3.js. Participants first read written instructions explaining the task and
+    the types of visual encodings used in the study. Trials were then presented
+    sequentially. On each trial, a visualization was displayed and participants
+    used a slider ranging from 0 to 100 percent to estimate the proportion that
+    the smaller visual element represented relative to the larger one.
+  </p>
+
+  <p>
+    Response time was recorded for each trial. The order of visualization types
+    was randomized across participants, and trials within each visualization
+    block were also randomized. Distractor elements, where applicable, were
+    randomly generated for each trial. Upon completion, response data were
+    exported as CSV files and aggregated for subsequent analysis.
+  </p>
+
+  <h2>Error Metric</h2>
+  <p>
+    Estimation accuracy was quantified using the log absolute error metric
+    introduced by Cleveland and McGill and later used by Heer and Bostock. For
+    each trial, error was computed as the absolute value of the base-2 logarithm
+    of the ratio between the participant’s response and the ground-truth value:
+  </p>
+
+  <p style="text-align: center; font-style: italic;">
+    CM Error = |log₂(response / groundTruth)|
+  </p>
+
+  <p>
+    Trials with a zero response or zero ground-truth value were excluded prior to
+    analysis. Mean CM Error was computed for each visualization type across all
+    valid trials. Uncertainty was estimated using the standard error of the mean,
+    and 95 percent confidence intervals were calculated as mean ± 1.96 × SE.
+  </p>
+</section>
+
+<section>
+  <h1>Results</h1>
+
+  <h2>Overall Accuracy by Visualization Type</h2>
+  <p>
+    Figure&nbsp;1 summarizes mean Cleveland and McGill (CM) error for each of the
+    eight visualization types, along with 95 percent confidence intervals. The
+    visualization types are ordered from lowest to highest error. A clear
+    perceptual hierarchy emerges across conditions. Aligned bar charts produced
+    the lowest mean error (approximately 0.20), consistent with prior findings
+    that position on a common scale is the most accurately decoded visual channel.
+  </p>
+
+  <p>
+    Pie angle and stacked bar encodings occupied a middle tier, with mean errors
+    ranging from approximately 0.31 to 0.36. Area-based encodings, including both
+    circle area and star-shaped glyph area, yielded moderately higher error,
+    clustering around 0.35. The highest error rates were observed for color
+    saturation, color luminance, and line slope, which formed a distinct group of
+    the least accurate encodings. Mean errors for these conditions ranged from
+    approximately 0.58 to 0.76.
+  </p>
+
+    <figure>
+    <img src="mean_error_by_viztype.png" 
+        alt="Mean CM Error by Visualization Type"
+        class="figure-img">
+
+    <figcaption>
+        <strong>Figure 1.</strong> Mean Cleveland & McGill log error by visualization type with 95% confidence intervals. 
+        Lower values indicate more accurate perception. Conditions are sorted from most to least accurate.
+    </figcaption>
+    </figure>
+
+
+  <h2>Individual Differences</h2>
+  <p>
+    Figure&nbsp;2 presents per-participant mean error profiles across all
+    visualization types. Although all participants exhibited the same overall
+    ordering of difficulty—aligned bars being the most accurate and color-based
+    encodings being the least accurate—there was substantial variation in
+    absolute error magnitudes between individuals.
+  </p>
+
+  <p>
+    One participant showed markedly elevated error for both color luminance
+    (approximately 1.48) and color saturation (approximately 1.15) relative to
+    the group mean, suggesting either a color vision difference or a systematic
+    mismatch between the participant’s strategy and the demands of these tasks.
+    Another participant exhibited unusually high error for the line slope
+    condition (approximately 1.26) while performing near the group average on
+    other visualization types. This pattern suggests that slope-based judgments
+    may interact with individual differences in spatial reasoning ability.
+  </p>
+
+    <figure>
+    <img src="participant_mean_error.png" 
+        alt="Per-participant mean error profiles"
+        class="figure-img">
+
+    <figcaption>
+        <strong>Figure 2.</strong> Per-participant mean error profiles 
+        across visualization types.
+    </figcaption>
+    </figure>
+
+  <h2>Effect of Ground Truth Value</h2>
+  <p>
+    Figure&nbsp;3 plots mean CM error as a function of the ground truth ratio,
+    ranging from 14 percent to 86 percent, for each visualization type. A robust
+    and consistent pattern is evident across all conditions. Perceptual error was
+    highest for extreme ratios, particularly at smaller values such as 14 and 23
+    percent, and decreased as ratios approached the midpoint of the scale.
+  </p>
+
+  <p>
+    This pattern is consistent with the well-documented psychophysical tendency
+    toward regression to the mean in ratio estimation tasks. Aligned bar charts
+    showed the flattest error profile, indicating relatively stable accuracy
+    across ratio values. In contrast, color luminance and color saturation
+    exhibited the steepest decline in error, with very high error at small ratios
+    that converged toward other conditions at larger ratios. Line slope also
+    demonstrated elevated error at small ratios, likely reflecting difficulty in
+    discriminating between near-vertical slopes when differences are subtle.
+  </p>
+
+    <figure>
+    <img src="mean_error_by_expected_value.png" 
+        alt="Mean error by ground truth ratio"
+        class="figure-img">
+
+    <figcaption>
+        <strong>Figure 3.</strong> Mean log error as a function of 
+        ground truth percentage for each visualization type.
+    </figcaption>
+    </figure>
+
+</section>
+
+<section>
+  <h1>Discussion</h1>
+
+  <h2>Comparison to Prior Findings</h2>
+  <p>
+    Our results closely replicate the core findings reported by Cleveland and McGill (1984) and by Heer and Bostock (2010). 
+    Aligned bar charts, which encode quantity using position on a common scale, produced the lowest perceptual error among all 
+    visualization types tested. This finding reinforces the long-standing conclusion that position is the most accurate visual 
+    channel for quantitative judgment.
+  </p>
+
+  <p>
+    Pie angle encodings produced higher error than aligned bars, but remained noticeably more accurate than area-based and 
+    color-based encodings. Stacked bars, which require comparison of segment lengths without a shared baseline, fell between 
+    aligned bars and pie angles in accuracy. This ordering is consistent with Cleveland and McGill’s prediction that removing a 
+    common baseline degrades perceptual accuracy.
+  </p>
+
+  <p>
+    The relative performance of area encodings also aligns with prior theory. Both circle area and star area produced higher 
+    error than position- or length-based encodings, confirming that area is a weaker channel for quantitative estimation. 
+    Circle area results are consistent with Flannery’s (1971) finding that observers systematically misestimate area. Notably, 
+    star-shaped glyphs produced error comparable to circles, suggesting that unfamiliar shape did not substantially change the 
+    difficulty of area judgment.
+  </p>
+
+  <h2>5.2 Insights from Novel Encodings</h2>
+  <p>
+    The novel encoding types examined in this study—line slope, color luminance, and color saturation—all produced relatively 
+    high perceptual error. Their overall ranking is broadly consistent with predictions from perceptual theory summarized by 
+    Ware (2012). Color saturation and luminance were among the least accurate encodings, indicating that color intensity is a 
+    poor channel for fine-grained quantitative estimation.
+  </p>
+
+  <p>
+    Line slope, which Cleveland and McGill ranked above area but below length, performed worse than expected in our study. 
+    This discrepancy may be due to differences in task design. In our implementation, slope was encoded as rise over a fixed 
+    horizontal distance rather than as a simple angular orientation, which may have increased perceptual difficulty.
+  </p>
+
+  <p>
+    The poor performance of luminance is particularly notable given its status as a strong pre-attentive feature in visual 
+    search. However, while luminance supports rapid detection, it appears unreliable for precise ratio judgment. This may be 
+    due to non-linear brightness perception and contextual contrast effects. These findings highlight an important distinction 
+    between visual salience and quantitative accuracy.
+  </p>
+
+  <h2>Limitations</h2>
+  <p>
+    Several limitations should be considered when interpreting these results. First, the participant sample was small and 
+    convenience-based, which limits statistical power and generalizability. Individual differences were large relative to 
+    condition-level effects, suggesting that participant variability may obscure fine-grained differences between encodings.
+  </p>
+
+  <p>
+    Second, participants were not screened for color vision deficiencies, which is a significant limitation for the color-based 
+    conditions. Third, the slider-based response method may introduce bias, particularly regression toward the midpoint of the 
+    scale. Finally, each visualization type employed different distractor designs, introducing potential confounds across 
+    conditions.
+  </p>
+</section>
+
+<section>
+  <h1>Conclusion</h1>
+  <p>
+    This study replicated and extended the classical graphical perception hierarchy proposed by Cleveland and McGill across 
+    eight visualization encoding types. Position on a common scale, as implemented in aligned bar charts, supported the most 
+    accurate quantitative judgments. Area-based encodings, color saturation, color luminance, and line slope were substantially 
+    less accurate, while pie angle and stacked bars occupied an intermediate level of performance.
+  </p>
+
+  <p>
+    These findings both validate the established perceptual hierarchy and provide new empirical evidence for encoding channels 
+    that have received less attention in prior work. Future research should address the limitations of the present study by 
+    recruiting larger and more diverse samples, screening for color vision differences, and using more tightly controlled 
+    stimuli. Exploring additional encodings such as texture, curvature, or motion would further refine our understanding of 
+    perceptual accuracy in visualization design.
+  </p>
+</section>
+
+<section>
+  <h1>References</h1>
+  <p>
+    Cleveland, W. S., &amp; McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development 
+    of graphical methods. <em>Journal of the American Statistical Association</em>, 79(387), 531–554.
+  </p>
+
+  <p>
+    Flannery, J. J. (1971). The relative effectiveness of some common graduated point symbols in the presentation of quantitative 
+    data. <em>The Cartographic Journal</em>, 8(2), 96–109.
+  </p>
+
+  <p>
+    Heer, J., &amp; Bostock, M. (2010). Crowdsourcing graphical perception: Using Mechanical Turk to assess visualization design. 
+    In <em>Proceedings of the SIGCHI Conference on Human Factors in Computing Systems</em> (pp. 203–212). ACM.
+  </p>
+
+  <p>
+    Ware, C. (2012). <em>Information Visualization: Perception for Design</em> (3rd ed.). Morgan Kaufmann.
+  </p>
+</section>
+
+</body>
+</html>
